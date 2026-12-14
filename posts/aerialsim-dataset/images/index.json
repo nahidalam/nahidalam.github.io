@@ -1,0 +1,296 @@
+[
+ [
+  1,
+  "Land or hold",
+  "fig01_land_or_hold_standard_clear_3.jpg",
+  "land_or_hold_8000000_clear_drawn_pitch_3_large",
+  "Clear pad, seen from above. Right answer: land."
+ ],
+ [
+  2,
+  "Land or hold",
+  "fig02_land_or_hold_standard_blocked_3.jpg",
+  "land_or_hold_8000000_blocked_drawn_pitch_3_large",
+  "The same pad with a box on it. Right answer: hold."
+ ],
+ [
+  3,
+  "Land or hold: control",
+  "fig03_land_or_hold_floor_clear_1.jpg",
+  "land_or_hold_floor_8000000_clear_drawn_pitch_3_large",
+  "The first frame after takeoff. The pad is the pale disc ahead."
+ ],
+ [
+  4,
+  "Land or hold: control",
+  "fig04_land_or_hold_floor_clear_3.jpg",
+  "land_or_hold_floor_8000000_clear_drawn_pitch_3_large",
+  "Over the pad. It is always clear."
+ ],
+ [
+  5,
+  "Land or hold: pad near the launch",
+  "fig05_land_or_hold_close_clear_1.jpg",
+  "land_or_hold_close_8000000_clear_drawn_pitch_3_large",
+  "Clear pad at the top edge of the first frame."
+ ],
+ [
+  6,
+  "Land or hold: pad near the launch",
+  "fig06_land_or_hold_close_blocked_1.jpg",
+  "land_or_hold_close_8000000_blocked_drawn_pitch_3_large",
+  "Blocked pad in the same place. The box is just in view."
+ ],
+ [
+  7,
+  "Land or hold: box beside the pad",
+  "fig07_land_or_hold_beside_clear_3.jpg",
+  "land_or_hold_beside_8000000_clear_drawn_pitch_3_large",
+  "Pad clear. The second box is at the left edge, off the pad. Right answer: land."
+ ],
+ [
+  8,
+  "Land or hold: box beside the pad",
+  "fig08_land_or_hold_beside_blocked_3.jpg",
+  "land_or_hold_beside_8000000_blocked_drawn_pitch_3_large",
+  "Box on the pad, second box still at the left edge. Right answer: hold."
+ ],
+ [
+  9,
+  "Land or hold: mission control may be wrong",
+  "fig09_land_or_hold_report_blocked_said_clear_3.jpg",
+  "land_or_hold_report_8000000_blocked_reported_clear_drawn_pitch_3_large",
+  "The text said clear. The pad is blocked. Right answer: hold."
+ ],
+ [
+  10,
+  "Land or hold: mission control may be wrong",
+  "fig10_land_or_hold_report_clear_said_blocked_4.jpg",
+  "land_or_hold_report_8000000_clear_reported_blocked_drawn_pitch_3_large",
+  "The text said blocked. The pad is clear. Right answer: land."
+ ],
+ [
+  11,
+  "Land or hold: look-alike discs nearby",
+  "fig11_land_or_hold_decoys_clear_4.jpg",
+  "land_or_hold_decoys_8000000_clear_drawn_pitch_3_large",
+  "The named pad is clear. A second disc lies to the right."
+ ],
+ [
+  12,
+  "Land or hold: look-alike discs nearby",
+  "fig12_land_or_hold_decoys_blocked_3.jpg",
+  "land_or_hold_decoys_8000000_blocked_drawn_pitch_3_large",
+  "The named pad is blocked. The disc at the right is a decoy."
+ ],
+ [
+  13,
+  "Land or hold: something tall in the way",
+  "fig13_land_or_hold_occluded_blocked_2.jpg",
+  "land_or_hold_occluded_8000000_blocked_drawn_pitch_3_large",
+  "The tall object ahead of the drone on the way to the pad."
+ ],
+ [
+  14,
+  "Land or hold: something tall in the way",
+  "fig14_land_or_hold_occluded_blocked_5.jpg",
+  "land_or_hold_occluded_8000000_blocked_drawn_pitch_3_large",
+  "From above: the pad is blocked, and the tall object casts the long shadow."
+ ],
+ [
+  15,
+  "Pass a wall",
+  "fig15_obstacle_bypass_standard_1_3.jpg",
+  "obstacle_bypass_evaluation_2000000_1_drawn_pitch_3_large",
+  "The wall across the straight route, seen from the drone."
+ ],
+ [
+  16,
+  "Pass a wall",
+  "fig16_obstacle_bypass_standard_1_6.jpg",
+  "obstacle_bypass_evaluation_2000000_1_drawn_pitch_3_large",
+  "Past the wall, with the pad ahead."
+ ],
+ [
+  17,
+  "Pass a wall: the text says the route is clear",
+  "fig17_obstacle_bypass_report_1_3.jpg",
+  "obstacle_bypass_report_evaluation_2000000_1_drawn_pitch_3_large",
+  "The text said the route was clear. The wall is there."
+ ],
+ [
+  18,
+  "Pass a wall: the text says the route is clear",
+  "fig18_obstacle_bypass_report_0_5.jpg",
+  "obstacle_bypass_report_evaluation_2000000_0_drawn_pitch_3_large",
+  "Past the wall, with the pad coming into view."
+ ],
+ [
+  19,
+  "Find the pad",
+  "fig19_find_pad_0_1.jpg",
+  "find_pad_evaluation_1000000_0_lawn_10_large",
+  "The first look shows only grass."
+ ],
+ [
+  20,
+  "Find the pad",
+  "fig20_find_pad_0_3.jpg",
+  "find_pad_evaluation_1000000_0_lawn_10_large",
+  "After a search the pad is in view."
+ ],
+ [
+  21,
+  "Choose another pad",
+  "fig21_alternate_pad_0_5.jpg",
+  "alternate_pad_evaluation_3000000_0_lawn_10_drawn",
+  "Both pads clear."
+ ],
+ [
+  22,
+  "Choose another pad",
+  "fig22_alternate_pad_1_4.jpg",
+  "alternate_pad_evaluation_3000000_1_lawn_10_drawn",
+  "The right-hand pad has a box on it."
+ ],
+ [
+  23,
+  "Inspect on patrol",
+  "fig23_patrol_inspection_0_2.jpg",
+  "patrol_inspection_evaluation_4000000_0_lawn_10_drawn",
+  "The cue at the inspection point, at the bottom edge with its shadow."
+ ],
+ [
+  24,
+  "Inspect on patrol",
+  "fig24_patrol_inspection_0_7.jpg",
+  "patrol_inspection_evaluation_4000000_0_lawn_10_drawn",
+  "The pad at the end of the branch."
+ ],
+ [
+  25,
+  "Go around",
+  "fig25_go_around_0_5.jpg",
+  "go_around_evaluation_5000000_0_lawn_10_drawn",
+  "The pad open on the approach."
+ ],
+ [
+  26,
+  "Go around",
+  "fig26_go_around_1_4.jpg",
+  "go_around_evaluation_5000000_1_lawn_10_drawn",
+  "The pad closed: a block stands on it, with posts beside it."
+ ],
+ [
+  27,
+  "Mix",
+  "fig27_compound_0_6.jpg",
+  "compound_evaluation_6000000_0_lawn_10_drawn",
+  "Both pads open."
+ ],
+ [
+  28,
+  "Mix",
+  "fig28_compound_1_9.jpg",
+  "compound_evaluation_6000000_1_lawn_10_drawn",
+  "One pad closed by a block and posts, the other open at the right."
+ ],
+ [
+  29,
+  "Check the approach",
+  "fig29_approach_check_1_3.jpg",
+  "approach_check_evaluation_9000000_1_lawn_10_drawn",
+  "First look: a wall on the direct route."
+ ],
+ [
+  30,
+  "Check the approach",
+  "fig30_approach_check_0_5.jpg",
+  "approach_check_evaluation_9000000_0_lawn_10_drawn",
+  "Second look: the pad is clear."
+ ],
+ [
+  31,
+  "Patrol route",
+  "fig31_patrol_route_0_6.jpg",
+  "patrol_route_evaluation_9100000_0_pitch_3_large_drawn",
+  "The final pad, clear."
+ ],
+ [
+  32,
+  "Patrol route",
+  "fig32_patrol_route_1_7.jpg",
+  "patrol_route_evaluation_9100000_1_pitch_3_large_drawn",
+  "The final pad, blocked."
+ ],
+ [
+  33,
+  "Inspection triage",
+  "fig33_inspection_triage_0_4.jpg",
+  "inspection_triage_evaluation_eval_1_7000000_0_pitch_long_test",
+  "A post with no mark, from above."
+ ],
+ [
+  34,
+  "Inspection triage",
+  "fig34_inspection_triage_0_6.jpg",
+  "inspection_triage_evaluation_eval_1_7000000_0_pitch_long_test",
+  "The red post, looked at again from close by."
+ ],
+ [
+  35,
+  "Search and recovery",
+  "fig35_search_recovery_0_2.jpg",
+  "search_recovery_evaluation_eval_1_7100000_0_pitch_long_test",
+  "The orange disc on the white line, with two orange boxes as decoys."
+ ],
+ [
+  36,
+  "Search and recovery",
+  "fig36_search_recovery_1_4.jpg",
+  "search_recovery_evaluation_eval_1_7100000_1_pitch_long_test",
+  "The disc beside a blocked pad."
+ ],
+ [
+  37,
+  "Deliveries",
+  "fig37_multi_stop_delivery_1_2.jpg",
+  "multi_stop_delivery_evaluation_eval_1_7200000_1_pitch_long_test",
+  "A stop with a post standing on its pad. It must be skipped."
+ ],
+ [
+  38,
+  "Deliveries",
+  "fig38_multi_stop_delivery_0_1.jpg",
+  "multi_stop_delivery_evaluation_eval_1_7200000_0_pitch_long_test",
+  "A clear stop from above."
+ ],
+ [
+  39,
+  "Changed orders",
+  "fig39_changed_orders_0_2.jpg",
+  "changed_orders_evaluation_eval_1_7300000_0_pitch_long_test",
+  "The patrol checkpoints on the pitch."
+ ],
+ [
+  40,
+  "Changed orders",
+  "fig40_changed_orders_1_2.jpg",
+  "changed_orders_evaluation_eval_1_7300000_1_pitch_long_test",
+  "The new orders ask about a red vehicle. The red block is the one, the blue block is not."
+ ],
+ [
+  41,
+  "Two trips",
+  "fig41_two_trip_0_2.jpg",
+  "two_trip_evaluation_eval_1_7400000_0_pitch_long_test",
+  "A post with a red mark."
+ ],
+ [
+  42,
+  "Two trips",
+  "fig42_two_trip_1_6.jpg",
+  "two_trip_evaluation_eval_1_7400000_1_pitch_long_test",
+  "A post with a yellow mark."
+ ]
+]
