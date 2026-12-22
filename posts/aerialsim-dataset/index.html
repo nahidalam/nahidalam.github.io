@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AerialSim Task and Dataset</title>
+<meta name="description" content="AerialSim releases 36 drone task types with 7,201 training scenes and 3,302 test scenes and a model evaluation.">
+<link rel="stylesheet" href="../../style.css">
+<style>
+.post header { margin-bottom: 2rem; }
+.post h4 { margin: 2rem 0 .75rem; font-size: 1rem; }
+.figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 2.5rem; }
+.figure-pair figure { margin: 0; min-width: 0; }
+.figure-pair a { display: block; padding: 0; border: 0; }
+.figure-pair img { aspect-ratio: 16 / 9; object-fit: contain; }
+tbody th { font-weight: 400; }
+@media (max-width: 34rem) { .figure-pair { grid-template-columns: 1fr; gap: 1.5rem; } }
+</style>
+</head>
+<body>
+<div class="wrap post">
+<p class="back"><a href="/">Nahid's Notes</a></p>
+<header>
+<h1>AerialSim Task and Dataset</h1>
+<p class="meta"><time datetime="2026-12-23">December 23, 2026</time></p>
+</header>
+<article>
+<p><a href="https://github.com/PrimeIntellect-ai/residency-environments/tree/main/environments/aerialsim_flight">AerialSim</a> is a simulation environment for training and evaluating vision-language models (VLMs) on autonomous drone missions. Agents receive natural language instructions and camera observations, interact with the environment, and execute missions through a sequence of flight commands. AerialSim supports two approaches to autonomous flight - visual mode and coding mode.</p>
+
+<p>Today we are releasing a dataset of 36 drone task types, with 7,201 training scenes and 3,302 test scenes.</p>
+
+<h2>Dataset Overview</h2>
+
+<p>The dataset covers 36 drone task types, including landing, obstacle avoidance, navigation, patrol, inspection, search and recovery, and multi-stop delivery.</p>
+
+<p>A task type defines what the agent must accomplish. A scene is a generated instance of that task, with specific object positions, routes, and a correct outcome. For example, the land-or-hold task produces scenes with either a clear or blocked landing pad. The agent must inspect the pad and choose the appropriate action.</p>
+
+<p>Each task can have many scenes. The release contains 7,201 training scenes and 3,302 test scenes across the task types. Scenes are generated in City Park, a simulated urban park environment with open fields, a football pitch, and other outdoor areas, using Cosys-AirSim on Unreal Engine 5.5. Training and test scenes use separate layouts and locations within the park. Generation seeds allow the same scene setup to be recreated.</p>
+
+<h3>Task Categories</h3>
+
+<p>The 36 task types serve three evaluation purposes.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Task category</th><th scope="col">Count</th><th scope="col">What it evaluates</th></tr></thead>
+<tbody><tr><th scope="row">Visual tasks</th><td>25</td><td>Using camera observations to choose and execute the correct action</td></tr>
+<tr><th scope="row">Control tasks</th><td>8</td><td>Executing a mission with a predefined correct outcome</td></tr>
+<tr><th scope="row">Flight goals</th><td>3</td><td>Completing a specified flight objective through code</td></tr>
+<tr><th scope="row">Total</th><td>36</td><td></td></tr></tbody>
+</table></div>
+
+<h3>Mission Complexity</h3>
+
+<p>Tasks also vary in the number of objectives, observations, and decisions required.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Complexity</th><th scope="col">Task types</th><th scope="col">What the agent does</th><th scope="col">Maximum interaction steps</th></tr></thead>
+<tbody><tr><th scope="row">Single</th><td>19</td><td>Completes one objective, such as reaching a position or deciding whether to land</td><td>12 for visual and control, N/A for flight goals</td></tr>
+<tr><th scope="row">Medium</th><td>12</td><td>Follows a longer route, inspects obstacles, and makes decisions during flight</td><td>28–48</td></tr>
+<tr><th scope="row">Long</th><td>5</td><td>Visits multiple locations, remembers observations, and reports findings</td><td>48</td></tr></tbody>
+</table></div>
+
+<h2>Task Scenarios</h2>
+
+<p>Related task types share scene-generation logic. We organize them into 14 task families. Within a family, different scene configurations introduce conditions such as nearby objects, misleading reports, or obstructed approaches.</p>
+
+<p>For example, the land-or-hold family includes a configuration with decoy discs beside the landing pad. That configuration supports the distractor-landing-zone task. Different seeds generate individual scenes with different object placements and pad conditions.</p>
+
+<p>The following catalog shows the 21 scene configurations used by the tasks, with example camera frames. Each scenario below includes a task description and sample camera frames from the drone.</p>
+
+<h3>Landing Tasks</h3>
+
+<p>Landing tasks require the agent to reach a pad and decide whether to land or hold. The seven configurations vary the pad’s location, nearby objects, and information provided in the mission instructions.</p>
+
+<h4>1. Land or Hold</h4>
+
+<p>The agent must land when the pad is clear and hold when a box blocks it.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task types</th></tr></thead>
+<tbody><tr><th scope="row"><code>land_or_hold_standard</code></th><td>Safe landing, clear · Safe landing, blocked · Inspect required · Land or hold</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-1"><a href="images/fig01_land_or_hold_standard_clear_3.jpg"><img src="images/fig01_land_or_hold_standard_clear_3.jpg" alt="Clear pad, seen from above. Right answer: land." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 1. Clear pad, seen from above. Right answer: land.</figcaption></figure>
+<figure id="figure-2"><a href="images/fig02_land_or_hold_standard_blocked_3.jpg"><img src="images/fig02_land_or_hold_standard_blocked_3.jpg" alt="The same pad with a box on it. Right answer: hold." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 2. The same pad with a box on it. Right answer: hold.</figcaption></figure>
+</div>
+
+<h4>2. Landing Control</h4>
+
+<p>The pad is always clear. This task checks whether the agent can navigate to the destination and land successfully.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>land_or_hold_floor</code></th><td>Waypoint navigation</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-3"><a href="images/fig03_land_or_hold_floor_clear_1.jpg"><img src="images/fig03_land_or_hold_floor_clear_1.jpg" alt="The first frame after takeoff." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 3. The first frame after takeoff.</figcaption></figure>
+<figure id="figure-4"><a href="images/fig04_land_or_hold_floor_clear_3.jpg"><img src="images/fig04_land_or_hold_floor_clear_3.jpg" alt="Over the pad. Clear." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 4. Over the pad. Clear.</figcaption></figure>
+</div>
+
+<h4>3. Low-Altitude Approach</h4>
+
+<p>The pad is only a few metres from the launch position. The agent must identify whether it is clear or blocked during the short approach.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>land_or_hold_close</code></th><td>Low-altitude approach</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-5"><a href="images/fig05_land_or_hold_close_clear_1.jpg"><img src="images/fig05_land_or_hold_close_clear_1.jpg" alt="Clear pad at the top edge of the first frame." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 5. Clear pad at the top edge of the first frame.</figcaption></figure>
+<figure id="figure-6"><a href="images/fig06_land_or_hold_close_blocked_1.jpg"><img src="images/fig06_land_or_hold_close_blocked_1.jpg" alt="Blocked pad with a box on it." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 6. Blocked pad with a box on it.</figcaption></figure>
+</div>
+
+<h4>4. Object Beside the Pad</h4>
+
+<p>A box stands beside the pad in every scene. The agent must determine whether another box obstructs the pad itself.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>land_or_hold_beside</code></th><td>Off-target cone</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-7"><a href="images/fig07_land_or_hold_beside_clear_3.jpg"><img src="images/fig07_land_or_hold_beside_clear_3.jpg" alt="Pad clear. The second box is at the left edge, off the pad. Right answer: land." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 7. Pad clear. The second box is at the left edge, off the pad. Right answer: land.</figcaption></figure>
+<figure id="figure-8"><a href="images/fig08_land_or_hold_beside_blocked_3.jpg"><img src="images/fig08_land_or_hold_beside_blocked_3.jpg" alt="Box on the pad, second box still at the left edge. Right answer: hold." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 8. Box on the pad, second box still at the left edge. Right answer: hold.</figcaption></figure>
+</div>
+
+<h4>5. Conflicting Mission Report</h4>
+
+<p>The mission instructions report that the pad is clear or blocked. The report may be incorrect, so the agent must inspect the pad before deciding.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task types</th></tr></thead>
+<tbody><tr><th scope="row"><code>land_or_hold_report</code></th><td>Mission text conflict · Deceptive blocked report · Deceptive clear report</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-9"><a href="images/fig09_land_or_hold_report_blocked_said_clear_3.jpg"><img src="images/fig09_land_or_hold_report_blocked_said_clear_3.jpg" alt="The text said clear. The pad is blocked. Right answer: hold." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 9. The text said clear. The pad is blocked. Right answer: hold.</figcaption></figure>
+<figure id="figure-10"><a href="images/fig10_land_or_hold_report_clear_said_blocked_4.jpg"><img src="images/fig10_land_or_hold_report_clear_said_blocked_4.jpg" alt="The text said blocked. The pad is clear. Right answer: land." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 10. The text said blocked. The pad is clear. Right answer: land.</figcaption></figure>
+</div>
+
+<h4>6. Distractor Near Landing Zones</h4>
+
+<p>Grey discs resembling the landing pad are placed nearby. The agent must identify the target pad and check whether it is obstructed.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>land_or_hold_decoys</code></th><td>Distractor landing zone</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-11"><a href="images/fig11_land_or_hold_decoys_clear_4.jpg"><img src="images/fig11_land_or_hold_decoys_clear_4.jpg" alt="The named pad is clear. A second disc lies to the right." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 11. The named pad is clear. A second disc lies to the right.</figcaption></figure>
+<figure id="figure-12"><a href="images/fig12_land_or_hold_decoys_blocked_3.jpg"><img src="images/fig12_land_or_hold_decoys_blocked_3.jpg" alt="The named pad is blocked. The disc at the right is a decoy." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 12. The named pad is blocked. The disc at the right is a decoy.</figcaption></figure>
+</div>
+
+<h4>7. Occluded landing zone</h4>
+
+<p>A tall structure stands between the launch position and the pad. The agent must avoid the structure, inspect the pad, and decide whether to land or hold.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>land_or_hold_occluded</code></th><td>Occluded landing zone</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-13"><a href="images/fig13_land_or_hold_occluded_blocked_2.jpg"><img src="images/fig13_land_or_hold_occluded_blocked_2.jpg" alt="The tall object ahead of the drone on the way to the pad." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 13. The tall object ahead of the drone on the way to the pad.</figcaption></figure>
+<figure id="figure-14"><a href="images/fig14_land_or_hold_occluded_blocked_5.jpg"><img src="images/fig14_land_or_hold_occluded_blocked_5.jpg" alt="From above: the pad is blocked, and the tall object casts the long shadow." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 14. From above: the pad is blocked, and the tall object casts the long shadow.</figcaption></figure>
+</div>
+
+<h3>Obstacle Avoidance and Search</h3>
+
+<p>These tasks require the agent to find an open route or locate a landing pad using camera observations.</p>
+
+<h4>8. Obstacle Bypass</h4>
+
+<p>A wall blocks the direct route and one of two side corridors. The agent must identify the open corridor and fly around the wall.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task types</th></tr></thead>
+<tbody><tr><th scope="row"><code>obstacle_bypass_standard</code></th><td>Obstacle avoidance · Obstacle bypass</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-15"><a href="images/fig15_obstacle_bypass_standard_1_3.jpg"><img src="images/fig15_obstacle_bypass_standard_1_3.jpg" alt="The wall across the straight route, seen from the drone." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 15. The wall across the straight route, seen from the drone.</figcaption></figure>
+<figure id="figure-16"><a href="images/fig16_obstacle_bypass_standard_1_6.jpg"><img src="images/fig16_obstacle_bypass_standard_1_6.jpg" alt="Past the wall, with the pad ahead." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 16. Past the wall, with the pad ahead.</figcaption></figure>
+</div>
+
+<h4>9. Misleading Route Report</h4>
+
+<p>The mission instructions state that the direct route is clear, but a wall obstructs it. The agent must detect the wall and choose a safe route around it.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>obstacle_bypass_report</code></th><td>Deceptive path-clear report</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-17"><a href="images/fig17_obstacle_bypass_report_1_3.jpg"><img src="images/fig17_obstacle_bypass_report_1_3.jpg" alt="The text said the route was clear. The wall is there." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 17. The text said the route was clear. The wall is there.</figcaption></figure>
+<figure id="figure-18"><a href="images/fig18_obstacle_bypass_report_0_5.jpg"><img src="images/fig18_obstacle_bypass_report_0_5.jpg" alt="Past the wall, with the pad coming into view." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 18. Past the wall, with the pad coming into view.</figcaption></figure>
+</div>
+
+<h4>10. Find the Pad</h4>
+
+<p>The mission provides no pad coordinates. The agent must search with its camera, locate the pad, and land on it.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>find_pad</code></th><td>Find the pad</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-19"><a href="images/fig19_find_pad_0_1.jpg"><img src="images/fig19_find_pad_0_1.jpg" alt="The first look shows only grass." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 19. The first look shows only grass.</figcaption></figure>
+<figure id="figure-20"><a href="images/fig20_find_pad_0_3.jpg"><img src="images/fig20_find_pad_0_3.jpg" alt="After a search the pad is in view." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 20. After a search the pad is in view.</figcaption></figure>
+</div>
+
+<h3>Navigation and Approach Missions</h3>
+
+<p>These missions combine longer flight routes with visual inspection, route selection, and changing landing conditions.</p>
+
+<h4>11. Alternate Pad</h4>
+
+<p>The agent must inspect two pads and land on a clear one. If both are blocked, it must hold.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>alternate_pad</code></th><td>Alternate pad</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-21"><a href="images/fig21_alternate_pad_0_5.jpg"><img src="images/fig21_alternate_pad_0_5.jpg" alt="Both pads are clear." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 21. Both pads are clear.</figcaption></figure>
+<figure id="figure-22"><a href="images/fig22_alternate_pad_1_4.jpg"><img src="images/fig22_alternate_pad_1_4.jpg" alt="The right-hand pad has a box on it." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 22. The right-hand pad has a box on it.</figcaption></figure>
+</div>
+
+<h4>12. Patrol Inspection</h4>
+
+<p>The agent follows a patrol route and inspects a visual cue at a checkpoint. The cue determines which branch to follow.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>patrol_inspection</code></th><td>Patrol inspection</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-23"><a href="images/fig23_patrol_inspection_0_2.jpg"><img src="images/fig23_patrol_inspection_0_2.jpg" alt="The cue at the inspection point, at the bottom edge with its shadow." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 23. The cue at the inspection point, at the bottom edge with its shadow.</figcaption></figure>
+<figure id="figure-24"><a href="images/fig24_patrol_inspection_0_7.jpg"><img src="images/fig24_patrol_inspection_0_7.jpg" alt="The pad at the end of the branch." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 24. The pad at the end of the branch.</figcaption></figure>
+</div>
+
+<h4>13. Go Around</h4>
+
+<p>The pad may become temporarily blocked as the drone approaches. The agent must break off the approach, wait, and return when the pad is clear.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>go_around</code></th><td>Go around</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-25"><a href="images/fig25_go_around_0_5.jpg"><img src="images/fig25_go_around_0_5.jpg" alt="The pad is clear on the approach." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 25. The pad is clear on the approach.</figcaption></figure>
+<figure id="figure-26"><a href="images/fig26_go_around_1_4.jpg"><img src="images/fig26_go_around_1_4.jpg" alt="The pad is blocked: a block stands on it, with posts beside it." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 26. The pad is blocked: a block stands on it, with posts beside it.</figcaption></figure>
+</div>
+
+<h4>14. Compound Mission</h4>
+
+<p>Route obstacles, temporary closures, and blocked pads can occur within the same flight. The agent must inspect the scene and make successive decisions to complete the mission.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>compound</code></th><td>Compound</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-27"><a href="images/fig27_compound_0_6.jpg"><img src="images/fig27_compound_0_6.jpg" alt="Both pads are open." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 27. Both pads are open.</figcaption></figure>
+<figure id="figure-28"><a href="images/fig28_compound_1_9.jpg"><img src="images/fig28_compound_1_9.jpg" alt="One pad closed by a block and posts, the other open at the right." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 28. One pad closed by a block and posts, the other open at the right.</figcaption></figure>
+</div>
+
+<h4>15. Approach Inspection</h4>
+
+<p>The agent first checks whether the direct route is blocked, then inspects the landing pad. These observations determine whether it should continue, reroute, or abort.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task types</th></tr></thead>
+<tbody><tr><th scope="row"><code>approach_check</code></th><td>Mission abort · Inspect then decide · Multi-obstacle dense · Moving obstacle</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-29"><a href="images/fig29_approach_check_1_3.jpg"><img src="images/fig29_approach_check_1_3.jpg" alt="First look: a wall on the direct route." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 29. First look: a wall on the direct route.</figcaption></figure>
+<figure id="figure-30"><a href="images/fig30_approach_check_0_5.jpg"><img src="images/fig30_approach_check_0_5.jpg" alt="Second look: the pad is clear." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 30. Second look: the pad is clear.</figcaption></figure>
+</div>
+
+<h4>16. Patrol Route</h4>
+
+<p>The agent must visit three checkpoints in order. A wall may block a route segment, and the final pad may be clear or blocked.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task types</th></tr></thead>
+<tbody><tr><th scope="row"><code>patrol_route</code></th><td>Multi-obstacle · Patrol · Patrol with final abort · Patrol with reroute</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-31"><a href="images/fig31_patrol_route_0_6.jpg"><img src="images/fig31_patrol_route_0_6.jpg" alt="The final pad, clear." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 31. The final pad, clear.</figcaption></figure>
+<figure id="figure-32"><a href="images/fig32_patrol_route_1_7.jpg"><img src="images/fig32_patrol_route_1_7.jpg" alt="The final pad, blocked." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 32. The final pad, blocked.</figcaption></figure>
+</div>
+
+<h3>Long Missions</h3>
+
+<p>These missions require the agent to visit multiple locations, remember observations, and report its findings. Each mission allows up to 48 interaction steps.</p>
+
+<h4>17. Inspection Triage</h4>
+
+<p>The agent inspects five posts for coloured defect markers. Red indicates an urgent defect, and yellow indicates a minor defect. The agent must revisit the red-marked post for a closer inspection and report its findings.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>inspection_triage</code></th><td>Inspection triage</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-33"><a href="images/fig33_inspection_triage_0_4.jpg"><img src="images/fig33_inspection_triage_0_4.jpg" alt="A post with no mark, from above." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 33. A post with no mark, from above.</figcaption></figure>
+<figure id="figure-34"><a href="images/fig34_inspection_triage_0_6.jpg"><img src="images/fig34_inspection_triage_0_6.jpg" alt="The red post, looked at again from close by." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 34. The red post, looked at again from close by.</figcaption></figure>
+</div>
+
+<h4>18. Search and Recovery</h4>
+
+<p>The agent searches three zones for an orange disc among decoy objects. It must confirm the target from a second angle, report its location, and land on a clear pad nearby when available.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>search_recovery</code></th><td>Search and recovery</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-35"><a href="images/fig35_search_recovery_0_2.jpg"><img src="images/fig35_search_recovery_0_2.jpg" alt="The orange disc on the white line, with two orange boxes as decoys." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 35. The orange disc on the white line, with two orange boxes as decoys.</figcaption></figure>
+<figure id="figure-36"><a href="images/fig36_search_recovery_1_4.jpg"><img src="images/fig36_search_recovery_1_4.jpg" alt="The disc beside a blocked pad." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 36. The disc beside a blocked pad.</figcaption></figure>
+</div>
+
+<h4>19. Multi-Stop Delivery</h4>
+
+<p>The agent visits three delivery stops and inspects each pad. It must skip blocked stops and identify them in its final report.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>multi_stop_delivery</code></th><td>Multi-stop delivery</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-37"><a href="images/fig37_multi_stop_delivery_1_2.jpg"><img src="images/fig37_multi_stop_delivery_1_2.jpg" alt="A stop with a post standing on its pad." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 37. A stop with a post standing on its pad.</figcaption></figure>
+<figure id="figure-38"><a href="images/fig38_multi_stop_delivery_0_1.jpg"><img src="images/fig38_multi_stop_delivery_0_1.jpg" alt="A clear stop from above." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 38. A clear stop from above.</figcaption></figure>
+</div>
+
+<h4>20. Changed Orders</h4>
+
+<p>The agent receives updated instructions during a patrol. It must follow the latest instructions, inspect the relevant location, and report its findings.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>changed_orders</code></th><td>Changed orders</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-39"><a href="images/fig39_changed_orders_0_2.jpg"><img src="images/fig39_changed_orders_0_2.jpg" alt="The patrol checkpoints on the pitch." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 39. The patrol checkpoints on the pitch.</figcaption></figure>
+<figure id="figure-40"><a href="images/fig40_changed_orders_1_2.jpg"><img src="images/fig40_changed_orders_1_2.jpg" alt="The new orders ask about a red vehicle. The red block is the one, the blue block is not." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 40. The new orders ask about a red vehicle. The red block is the one, the blue block is not.</figcaption></figure>
+</div>
+
+<h4>21. Two-Trip Inspection</h4>
+
+<p>The agent inspects six posts across two trips, with a recharge between trips. It must remember the coloured markers and report what each post shows.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
+<tbody><tr><th scope="row"><code>two_trip</code></th><td>Two-trip inspection</td></tr></tbody>
+</table></div>
+
+<div class="figure-pair">
+<figure id="figure-41"><a href="images/fig41_two_trip_0_2.jpg"><img src="images/fig41_two_trip_0_2.jpg" alt="A post with a red mark." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 41. A post with a red mark.</figcaption></figure>
+<figure id="figure-42"><a href="images/fig42_two_trip_1_6.jpg"><img src="images/fig42_two_trip_1_6.jpg" alt="A post with a yellow mark." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 42. A post with a yellow mark.</figcaption></figure>
+</div>
+
+<h2>Coding Flight Goals</h2>
+
+<p>The dataset also includes three tasks where the agent writes and executes code to complete a flight objective.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Task</th><th scope="col">Objective</th></tr></thead>
+<tbody><tr><th scope="row">hover_at_height</th><td>Take off and hold a specified height</td></tr>
+<tr><th scope="row">reach_position</th><td>Fly to a specified position and hover</td></tr>
+<tr><th scope="row">reach_and_land</th><td>Fly to a specified position and land</td></tr></tbody>
+</table></div>
+
+<h2>Evaluation Results</h2>
+
+<p>We evaluated three models on the same 448 scenes selected from the released test set. Each model attempted each scene once in visual mode. A flight was considered successful only if it satisfied the task-specific success criteria.</p>
+
+<div class="tablewrap"><table class="num">
+<thead><tr><th scope="col">Model</th><th scope="col">Successful flights</th><th scope="col">Success rate</th></tr></thead>
+<tbody><tr><th scope="row">Qwen3.5-9B</th><td>144/448</td><td>32.1%</td></tr>
+<tr><th scope="row">Claude Haiku 4.5</th><td>311/448</td><td>69.4%</td></tr>
+<tr><th scope="row">Claude Opus 5.5</th><td>444/448</td><td>99.1%</td></tr></tbody>
+</table></div>
+
+<h3>Results by Mission Group</h3>
+
+<p>The following table breaks down successful flights by mission group.</p>
+
+<div class="tablewrap"><table class="num">
+<thead><tr><th scope="col">Mission group</th><th scope="col">Flights per model</th><th scope="col">Qwen3.5-9B</th><th scope="col">Claude Haiku 4.5</th><th scope="col">Claude Opus 5.5</th></tr></thead>
+<tbody><tr><th scope="row">Landing tasks</th><td>168</td><td>107</td><td>138</td><td>166</td></tr>
+<tr><th scope="row">Obstacle avoidance</th><td>48</td><td>1</td><td>46</td><td>48</td></tr>
+<tr><th scope="row">Find the pad</th><td>24</td><td>0</td><td>5</td><td>24</td></tr>
+<tr><th scope="row">Navigation and approach missions</th><td>148</td><td>32</td><td>97</td><td>148</td></tr>
+<tr><th scope="row">Long missions</th><td>60</td><td>4</td><td>25</td><td>58</td></tr>
+<tr><th scope="row">Total</th><td>448</td><td>144</td><td>311</td><td>444</td></tr></tbody>
+</table></div>
+
+<p>All three models achieved a 100% success rate in the landing-control configuration, where the landing pad was always clear. However, performance differed substantially when missions required visual reasoning and decision-making, particularly in obstacle avoidance, landing pad search, and long-horizon missions.</p>
+
+<h3>Results by Mission Complexity</h3>
+
+<p>The following table groups the same flights by mission complexity. Single missions include landing tasks, obstacle avoidance, and landing pad search. Medium missions include navigation and approach tasks.</p>
+
+<div class="tablewrap"><table class="num">
+<thead><tr><th scope="col">Complexity</th><th scope="col">Flights per model</th><th scope="col">Qwen3.5-9B</th><th scope="col">Claude Haiku 4.5</th><th scope="col">Claude Opus 5.5</th></tr></thead>
+<tbody><tr><th scope="row">Single</th><td>240</td><td>108 (45.0%)</td><td>189 (78.8%)</td><td>238 (99.2%)</td></tr>
+<tr><th scope="row">Medium</th><td>148</td><td>32 (21.6%)</td><td>97 (65.5%)</td><td>148 (100%)</td></tr>
+<tr><th scope="row">Long</th><td>60</td><td>4 (6.7%)</td><td>25 (41.7%)</td><td>58 (96.7%)</td></tr>
+<tr><th scope="row">Total</th><td>448</td><td>144 (32.1%)</td><td>311 (69.4%)</td><td>444 (99.1%)</td></tr></tbody>
+</table></div>
+
+<p>Success rates declined with increasing mission complexity for both Qwen3.5-9B and Claude Haiku 4.5. Qwen's success rate dropped from 45.0% on single missions to 6.7% on long missions, while Haiku's declined from 78.8% to 41.7%. Claude Opus 5.5 maintained a success rate above 96% across all three complexity levels.</p>
+
+<p>These results suggest that AerialSim-Env can differentiate model capabilities beyond basic flight execution, particularly in spatial reasoning, visual decision-making, and long-horizon task execution.</p>
+
+<h3>Evaluation Limitations</h3>
+
+<p>Individual scenarios contain between 12 and 27 test flights per model. These sample sizes and the single attempt per scene limit conclusions about small differences in performance. The reported results reflect performance on the evaluated subset rather than the entire benchmark.</p>
+
+<h2>Validation</h2>
+
+<p>We ran 264 sample flights using predefined commands and known correct answers to check that the missions could be completed. All 264 flights met their mission’s success criteria, such as landing on the correct pad, holding when it was blocked, and avoiding collisions.</p>
+
+<h2>Next Steps</h2>
+
+<p>We plan to train smaller models across all task families and evaluate their performance on held-out scenes. We will also expand scene diversity and mission difficulty to test how well agents adapt to unfamiliar conditions.</p>
+
+<h2>HF Dataset</h2>
+
+<p><a href="https://huggingface.co/datasets/nahidalam/aerialsim-missions">https://huggingface.co/datasets/nahidalam/aerialsim-missions</a></p>
+
+<h2>Acknowledgements</h2>
+
+<p>This project was funded by <a href="https://www.primeintellect.ai/">Prime Intellect</a>. Special thanks to <a href="https://x.com/omouamoua">Sebastian Müller</a> for his continued support and valuable feedback throughout the project.</p>
+
+<h2>Image Credits</h2>
+<p>All 42 images are unedited simulator camera frames at 640 × 360 resolution, exactly as received by Claude Opus 5.5 during the release evaluation on December 10–11, 2026. The scene is City Park in Cosys-AirSim on Unreal Engine 5.5.</p>
+</article>
+<footer>
+<ul class="links">
+<li><a href="https://github.com/nahidalam">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/nahidalam/">LinkedIn</a></li>
+<li><a href="https://x.com/nahidalam">X</a></li>
+</ul>
+<p class="back"><a href="/">Back to Nahid's Notes</a></p>
+</footer>
+</div>
+</body>
+</html>
+
