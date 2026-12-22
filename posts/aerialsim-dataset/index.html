@@ -22,7 +22,7 @@ tbody th { font-weight: 400; }
 <p class="back"><a href="/">Nahid's Notes</a></p>
 <header>
 <h1>AerialSim Task and Dataset</h1>
-<p class="meta"><time datetime="2026-12-14">December 14, 2026</time></p>
+<p class="meta"><time datetime="2026-12-23">December 23, 2026</time></p>
 </header>
 <article>
 <p><a href="../aerialsim-env/">AerialSim</a> is a simulation environment for training and evaluating vision-language models (VLMs) on autonomous drone missions. Agents receive natural language instructions and camera observations, interact with the environment, and execute missions through a sequence of flight commands. AerialSim supports two approaches to autonomous flight - visual mode and coding mode.</p>
@@ -120,7 +120,7 @@ tbody th { font-weight: 400; }
 
 <div class="tablewrap"><table>
 <thead><tr><th scope="col">Scene configuration</th><th scope="col">Task type</th></tr></thead>
-<tbody><tr><th scope="row"><code>land_or_hold_beside</code></th><td>off_lz_cone</td></tr></tbody>
+<tbody><tr><th scope="row"><code>land_or_hold_beside</code></th><td>Off-target cone</td></tr></tbody>
 </table></div>
 
 <div class="figure-pair">
@@ -138,7 +138,7 @@ tbody th { font-weight: 400; }
 </table></div>
 
 <div class="figure-pair">
-<figure id="figure-9"><a href="images/fig09_land_or_hold_report_blocked_said_clear_3.jpg"><img src="images/fig09_land_or_hold_report_blocked_said_clear_3.jpg" alt="The text said clear. The pad is blocked. Right answer: hold. This will test visual observation" width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 9. The text said clear. The pad is blocked. Right answer: hold. This will test visual observation</figcaption></figure>
+<figure id="figure-9"><a href="images/fig09_land_or_hold_report_blocked_said_clear_3.jpg"><img src="images/fig09_land_or_hold_report_blocked_said_clear_3.jpg" alt="The text said clear. The pad is blocked. Right answer: hold." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 9. The text said clear. The pad is blocked. Right answer: hold.</figcaption></figure>
 <figure id="figure-10"><a href="images/fig10_land_or_hold_report_clear_said_blocked_4.jpg"><img src="images/fig10_land_or_hold_report_clear_said_blocked_4.jpg" alt="The text said blocked. The pad is clear. Right answer: land." width="640" height="360" loading="lazy" decoding="async"></a><figcaption>Figure 10. The text said blocked. The pad is clear. Right answer: land.</figcaption></figure>
 </div>
 
@@ -451,6 +451,9 @@ tbody th { font-weight: 400; }
 <h2>Acknowledgements</h2>
 
 <p>This project was funded by <a href="https://www.primeintellect.ai/">Prime Intellect</a>. Special thanks to <a href="https://x.com/omouamoua">Sebastian Müller</a> for his continued support and valuable feedback throughout the project.</p>
+
+<h2>Image Credits</h2>
+<p>All 42 images are unedited simulator camera frames at 640 × 360 resolution, exactly as received by Claude Opus 5.5 during the release evaluation on December 10–11, 2026. The scene is City Park in Cosys-AirSim on Unreal Engine 5.5.</p>
 </article>
 <footer>
 <ul class="links">
