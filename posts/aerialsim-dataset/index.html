@@ -25,7 +25,7 @@ tbody th { font-weight: 400; }
 <p class="meta"><time datetime="2026-12-14">December 14, 2026</time></p>
 </header>
 <article>
-<p>AerialSim is a simulation environment for training and evaluating vision-language models (VLMs) on autonomous drone missions. Agents receive natural language instructions and camera observations, interact with the environment, and execute missions through a sequence of flight commands. AerialSim supports two approaches to autonomous flight - visual mode and coding mode.</p>
+<p><a href="../aerialsim-env/">AerialSim</a> is a simulation environment for training and evaluating vision-language models (VLMs) on autonomous drone missions. Agents receive natural language instructions and camera observations, interact with the environment, and execute missions through a sequence of flight commands. AerialSim supports two approaches to autonomous flight - visual mode and coding mode.</p>
 
 <p>Today we are releasing a dataset of 36 drone task types, with 7,201 training scenes and 3,302 test scenes.</p>
 
@@ -35,7 +35,7 @@ tbody th { font-weight: 400; }
 
 <p>A task type defines what the agent must accomplish. A scene is a generated instance of that task, with specific object positions, routes, and a correct outcome. For example, the land-or-hold task produces scenes with either a clear or blocked landing pad. The agent must inspect the pad and choose the appropriate action.</p>
 
-<p>Each task can have many scenes. The release contains 7,201 training scenes and 3,302 test scenes across the task types. Scenes are generated in City Park using Cosys-AirSim on Unreal Engine 5.5. Training and test scenes use separate layouts and locations within the park. Generation seeds allow the same scene setup to be recreated.</p>
+<p>Each task can have many scenes. The release contains 7,201 training scenes and 3,302 test scenes across the task types. Scenes are generated in City Park, a simulated urban park environment with open fields, a football pitch, and other outdoor areas, using Cosys-AirSim on Unreal Engine 5.5. Training and test scenes use separate layouts and locations within the park. Generation seeds allow the same scene setup to be recreated.</p>
 
 <h3>Task Categories</h3>
 
@@ -49,9 +49,9 @@ tbody th { font-weight: 400; }
 <tr><th scope="row">Total</th><td>36</td><td></td></tr></tbody>
 </table></div>
 
-<p>Tasks also vary in the number of objectives, observations, and decisions required.</p>
-
 <h3>Mission Complexity</h3>
+
+<p>Tasks also vary in the number of objectives, observations, and decisions required.</p>
 
 <div class="tablewrap"><table>
 <thead><tr><th scope="col">Complexity</th><th scope="col">Task types</th><th scope="col">What the agent does</th><th scope="col">Maximum interaction steps</th></tr></thead>
@@ -391,7 +391,7 @@ tbody th { font-weight: 400; }
 
 <h2>Evaluation Results</h2>
 
-<p>We evaluated three models on the same 448 test scenes selected from the released test set. Each model attempted each scene once in visual mode. A flight passed only when it met the task’s success criteria.</p>
+<p>We evaluated three models on the same 448 scenes selected from the released test set. Each model attempted each scene once in visual mode. A flight was considered successful only if it satisfied the task-specific success criteria.</p>
 
 <div class="tablewrap"><table class="num">
 <thead><tr><th scope="col">Model</th><th scope="col">Successful flights</th><th scope="col">Success rate</th></tr></thead>
@@ -402,7 +402,7 @@ tbody th { font-weight: 400; }
 
 <h3>Results by Mission Group</h3>
 
-<p>The table below shows successful flights within each group.</p>
+<p>The following table breaks down successful flights by mission group.</p>
 
 <div class="tablewrap"><table class="num">
 <thead><tr><th scope="col">Mission group</th><th scope="col">Flights per model</th><th scope="col">Qwen3.5-9B</th><th scope="col">Claude Haiku 4.5</th><th scope="col">Claude Opus 5.5</th></tr></thead>
@@ -414,9 +414,27 @@ tbody th { font-weight: 400; }
 <tr><th scope="row">Total</th><td>448</td><td>144</td><td>311</td><td>444</td></tr></tbody>
 </table></div>
 
-<p>All three models passed every flight in the landing-control configuration, where the pad was always clear. Performance differed substantially on tasks requiring visual decisions, particularly obstacle avoidance, pad search, and long missions.</p>
+<p>All three models achieved a 100% success rate in the landing-control configuration, where the landing pad was always clear. However, performance differed substantially when missions required visual reasoning and decision-making, particularly in obstacle avoidance, landing pad search, and long-horizon missions.</p>
 
-<p>Individual scenarios contain 12–27 flights per model. These sample sizes and the single attempt per scene limit conclusions about small differences in performance.</p>
+<h3>Results by Mission Complexity</h3>
+
+<p>The following table groups the same flights by mission complexity. Single missions include landing tasks, obstacle avoidance, and landing pad search. Medium missions include navigation and approach tasks.</p>
+
+<div class="tablewrap"><table class="num">
+<thead><tr><th scope="col">Complexity</th><th scope="col">Flights per model</th><th scope="col">Qwen3.5-9B</th><th scope="col">Claude Haiku 4.5</th><th scope="col">Claude Opus 5.5</th></tr></thead>
+<tbody><tr><th scope="row">Single</th><td>240</td><td>108 (45.0%)</td><td>189 (78.8%)</td><td>238 (99.2%)</td></tr>
+<tr><th scope="row">Medium</th><td>148</td><td>32 (21.6%)</td><td>97 (65.5%)</td><td>148 (100%)</td></tr>
+<tr><th scope="row">Long</th><td>60</td><td>4 (6.7%)</td><td>25 (41.7%)</td><td>58 (96.7%)</td></tr>
+<tr><th scope="row">Total</th><td>448</td><td>144 (32.1%)</td><td>311 (69.4%)</td><td>444 (99.1%)</td></tr></tbody>
+</table></div>
+
+<p>Success rates declined with increasing mission complexity for both Qwen3.5-9B and Claude Haiku 4.5. Qwen's success rate dropped from 45.0% on single missions to 6.7% on long missions, while Haiku's declined from 78.8% to 41.7%. Claude Opus 5.5 maintained a success rate above 96% across all three complexity levels.</p>
+
+<p>These results suggest that AerialSim-Env can differentiate model capabilities beyond basic flight execution, particularly in spatial reasoning, visual decision-making, and long-horizon task execution.</p>
+
+<h3>Evaluation Limitations</h3>
+
+<p>Individual scenarios contain between 12 and 27 test flights per model. These sample sizes and the single attempt per scene limit conclusions about small differences in performance. The reported results reflect performance on the evaluated subset rather than the entire benchmark.</p>
 
 <h2>Validation</h2>
 
@@ -426,14 +444,13 @@ tbody th { font-weight: 400; }
 
 <p>We plan to train smaller models across all task families and evaluate their performance on held-out scenes. We will also expand scene diversity and mission difficulty to test how well agents adapt to unfamiliar conditions.</p>
 
-<!-- TODO: Add the Hugging Face dataset URL before publication. -->
+<h2>HF Dataset</h2>
+
+<p><a href="https://huggingface.co/datasets/nahidalam/aerialsim-missions">https://huggingface.co/datasets/nahidalam/aerialsim-missions</a></p>
 
 <h2>Acknowledgements</h2>
 
-<p>This project was funded by <a href="https://www.primeintellect.ai/">Prime Intellect</a>. Special thanks to <a href="https://x.com/omouamoua">Sebastian Müller</a> for the ongoing support and feedback.</p>
-
-<h2>Image Credits</h2>
-<p>All 42 images are unedited simulator camera frames at 640 × 360 resolution, exactly as received by Claude Opus 5.5 during the release evaluation on December 10–11, 2026. The scene is City Park in Cosys-AirSim on Unreal Engine 5.5.</p>
+<p>This project was funded by <a href="https://www.primeintellect.ai/">Prime Intellect</a>. Special thanks to <a href="https://x.com/omouamoua">Sebastian Müller</a> for his continued support and valuable feedback throughout the project.</p>
 </article>
 <footer>
 <ul class="links">
